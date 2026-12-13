@@ -6,14 +6,7 @@
 
 ## Lineage
 
-```
-source: clinical_trials.RAW_CTGOV_STUDIES   (CLINICAL_TRIALS.RAW)
-   └─► stg_ctgov_studies          view         STAGING
-         └─► int_study_interventions   view         STAGING
-               └─► fct_study_interventions   incremental  STAGING
-                     └─► sponsor_trial_summary   table        MART
-                           └─► test_early_stop_rate (singular test)
-```
+![dbt lineage](https://raw.githubusercontent.com/ckvpk07/ClinicalTrials/7120065e2161af7ea3bf07bad9069340ed4d5efe/docs/confluence/images/dbt-lineage.png)
 
 Production command (Task Scheduler, Airflow and the container all use it):
 

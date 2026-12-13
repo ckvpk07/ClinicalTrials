@@ -13,29 +13,7 @@ It answers one business question:
 
 ## End-to-end flow
 
-```
- ClinicalTrials.gov API v2  (public REST, paginated JSON)
-            │
-            │  Ingestion: one of
-            │   • Python loader (batch)            ── current production path
-            │   • Same loader in Snowpark Container Services
-            │   • Fivetran Connector SDK           ── being validated
-            ▼
- Snowflake  CLINICAL_TRIALS.RAW.RAW_CTGOV_STUDIES   (one JSON document per row)
-            │
-            │  dbt build --select +stg_ctgov_studies+
-            ▼
- STAGING.STG_CTGOV_STUDIES         view   parse JSON, type columns, keep latest per NCT_ID
-            ▼
- STAGING.INT_STUDY_INTERVENTIONS   view   flatten interventions × phases
-            ▼
- STAGING.FCT_STUDY_INTERVENTIONS   table  incremental MERGE, Phase 2/3 only
-            ▼
- MART.SPONSOR_TRIAL_SUMMARY        table  metrics by sponsor class
-            │
-            ├──► Streamlit "Clinical Trials Explorer"
-            └──► S3 export (Parquet / CSV) via Airflow
-```
+![Architecture overview](https://raw.githubusercontent.com/ckvpk07/ClinicalTrials/7120065e2161af7ea3bf07bad9069340ed4d5efe/docs/confluence/images/architecture-overview.png)
 
 ## Components
 

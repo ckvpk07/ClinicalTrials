@@ -18,10 +18,7 @@ Every pull request on the GitHub repo is checked by Jenkins. The result shows on
 
 ## Pipeline: `ci/Jenkinsfile.dbt`
 
-```
-Environment ─► dbt deps (if packages.yml) ─► dbt parse ─► dbt build (Snowflake)
-                                              all branches   PRs only, when enabled
-```
+![CI pipeline](https://raw.githubusercontent.com/ckvpk07/ClinicalTrials/7120065e2161af7ea3bf07bad9069340ed4d5efe/docs/confluence/images/ci-pipeline.png)
 
 | Stage | Runs when | Snowflake? | Catches |
 |---|---|---|---|
