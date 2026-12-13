@@ -1,0 +1,34 @@
+# Maps each Markdown file to its Confluence page.
+# Space key: Project. The site host comes from the Atlassian MCP connection, not this file.
+# Updates always go to page_id; a page with page_id null is created on its first publish.
+# Confluence displays the page title, so each body is published without the file's "# Title" line.
+space: Project
+pages:
+  - file: 00-architecture-overview.md
+    title: Clinical Trials Data Platform – Architecture
+    page_id: "65690"
+    parent: null
+  - file: 10-ingestion.md
+    title: Clinical Trials – Ingestion
+    page_id: "196620"
+    parent: "65690"
+  - file: 20-data-model-dbt.md
+    title: Clinical Trials – Data Model & dbt
+    page_id: "262168"
+    parent: "65690"
+  - file: 30-orchestration.md
+    title: Clinical Trials – Orchestration
+    page_id: "65699"
+    parent: "65690"
+  - file: 40-cicd.md
+    title: Clinical Trials – CI/CD
+    page_id: "229897"
+    parent: "65690"
+  - file: 50-infrastructure-security.md
+    title: Clinical Trials – Infrastructure & Security
+    page_id: "393226"
+    parent: "65690"
+  - file: 60-consumption.md
+    title: Clinical Trials – Consumption
+    page_id: "393248"
+    parent: "65690"
